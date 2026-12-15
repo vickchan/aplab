@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Lab · 互动演示</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+.wrap{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:32px;margin:0 0 8px}.sub{color:#94a3b8;margin:0 0 28px;line-height:1.7}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:22px;margin:18px 0}
+.card h2{margin:0 0 8px;font-size:20px}.card p{color:#cbd5e1;line-height:1.7;margin:6px 0}
+canvas{display:block;margin:14px auto;background:#0b1220;border-radius:12px;max-width:100%}
+.read{font-variant-numeric:tabular-nums;text-align:center;color:#7dd3fc;font-size:17px}
+.tag{display:inline-block;background:#164e63;color:#a5f3fc;border-radius:999px;padding:2px 10px;font-size:13px;margin-right:6px}
+footer{color:#64748b;font-size:13px;margin-top:36px;line-height:1.7}
+</style></head><body><div class="wrap">
+<h1>AP Lab · 互动演示</h1>
+<p class="sub">从初中数学到 AP 微积分与物理的桥梁课演示。每节课：一个可拖动的交互实验 + 三层练习（熟练 / 衔接 / 挑战）+ 讲解视频。下面两个实验可以直接上手拖。</p>
+
+<div class="card"><span class="tag">AP Precalculus</span><span class="tag">桥梁课样片</span>
+<h2>单位圆与周期现象</h2>
+<p>拖动圆上的点：横坐标是 cos θ，纵坐标是 sin θ。转一整圈，两个坐标各自完成一个周期——这就是正弦、余弦函数的来历。</p>
+<canvas id="uc" width="420" height="420"></canvas>
+<div class="read" id="ucr"></div></div>
+
+<div class="card"><span class="tag">AP 物理代数先修</span><span class="tag">桥梁课样片</span>
+<h2>图像的斜率与面积</h2>
+<p>拖动折线节点：斜率是变化率（速度），曲线下面积是累积量（位移）。物理里读图，先看这两件事。</p>
+<canvas id="sa" width="640" height="300"></canvas>
+<div class="read" id="sar"></div></div>
+
+<div class="card"><h2>课程结构</h2>
+<p>AP Precalculus（约 13 节，按官方 4 单元）与 AP 物理代数先修（约 8 节，按物理卡点组织），每节含交互实验、三层练习与错题回炉，配中英双语字幕讲解视频。完整课程与机构合作请联系作者。</p></div>
+
+<footer>AP Lab 演示页 · 内容为原创教学材料 · AP 为 College Board 商标，本站与 College Board 无隶属关系。</footer>
+</div>
+<script>
+// unit circle
+const uc=document.getElementById('uc'),ux=uc.getContext('2d'),ucr=document.getElementById('ucr');
+let th=Math.PI/4,drag=false;
+function drawUC(){const c=210,R=160,x=c+R*Math.cos(th),y=c-R*Math.sin(th);
+ux.clearRect(0,0,420,420);ux.strokeStyle='#475569';ux.lineWidth=1;
+ux.beginPath();ux.moveTo(20,c);ux.lineTo(400,c);ux.moveTo(c,20);ux.lineTo(c,400);ux.stroke();
+ux.strokeStyle='#7dd3fc';ux.lineWidth=2;ux.beginPath();ux.arc(c,c,R,0,7);ux.stroke();
+ux.strokeStyle='#fb923c';ux.beginPath();ux.moveTo(c,c);ux.lineTo(x,c);ux.stroke();
+ux.strokeStyle='#22d3ee';ux.beginPath();ux.moveTo(x,c);ux.lineTo(x,y);ux.stroke();
+ux.strokeStyle='#e2e8f0';ux.beginPath();ux.moveTo(c,c);ux.lineTo(x,y);ux.stroke();
+ux.fillStyle='#facc15';ux.beginPath();ux.arc(x,y,9,0,7);ux.fill();
+ux.font='15px sans-serif';ux.fillStyle='#fb923c';ux.fillText('cos θ',(c+x)/2-18,c+20);
+ux.fillStyle='#22d3ee';ux.fillText('sin θ',x+10,(c+y)/2);
+const deg=((th*180/Math.PI)%360+360)%360;
+ucr.textContent='θ = '+deg.toFixed(0)+'°　cos θ = '+Math.cos(th).toFixed(3)+'　sin θ = '+Math.sin(th).toFixed(3);}
+function setTh(e){const r=uc.getBoundingClientRect(),px=(e.clientX-r.left)*420/r.width,py=(e.clientY-r.top)*420/r.height;
+th=Math.atan2(210-py,px-210);drawUC();}
+uc.addEventListener('pointerdown',e=>{drag=true;uc.setPointerCapture(e.pointerId);setTh(e)});
+uc.addEventListener('pointermove',e=>{if(drag)setTh(e)});
+uc.addEventListener('pointerup',()=>drag=false);drawUC();
+// slope & area
+const sa=document.getElementById('sa'),sx=sa.getContext('2d'),sar=document.getElementById('sar');
+let pts=[20,90,60,130,40].map((v,i)=>({x:60+i*130,y:260-v})),di=-1;
+function drawSA(){sx.clearRect(0,0,640,300);sx.strokeStyle='#475569';
+sx.beginPath();sx.moveTo(40,260);sx.lineTo(620,260);sx.moveTo(40,20);sx.lineTo(40,260);sx.stroke();
+sx.beginPath();sx.moveTo(pts[0].x,260);pts.forEach(p=>sx.lineTo(p.x,p.y));sx.lineTo(pts[4].x,260);sx.closePath();
+sx.fillStyle='rgba(56,189,248,.25)';sx.fill();
+sx.strokeStyle='#38bdf8';sx.lineWidth=2.5;sx.beginPath();pts.forEach((p,i)=>i?sx.lineTo(p.x,p.y):sx.moveTo(p.x,p.y));sx.stroke();
+pts.forEach(p=>{sx.fillStyle='#facc15';sx.beginPath();sx.arc(p.x,p.y,8,0,7);sx.fill()});
+let area=0;for(let i=0;i<4;i++){const h1=260-pts[i].y,h2=260-pts[i+1].y;area+=(h1+h2)/2*(pts[i+1].x-pts[i].x)/50;}
+const slope=(pts[1].y-pts[0].y)/(pts[1].x-pts[0].x)*-1;
+sar.textContent='第一段斜率 ≈ '+slope.toFixed(2)+'　曲线下面积 ≈ '+area.toFixed(1);}
+function pos(e){const r=sa.getBoundingClientRect();return{x:(e.clientX-r.left)*640/r.width,y:(e.clientY-r.top)*300/r.height};}
+sa.addEventListener('pointerdown',e=>{const p=pos(e);di=pts.findIndex(q=>Math.hypot(q.x-p.x,q.y-p.y)<22);if(di>=0)sa.setPointerCapture(e.pointerId);});
+sa.addEventListener('pointermove',e=>{if(di<0)return;const p=pos(e);pts[di].y=Math.max(30,Math.min(255,p.y));drawSA();});
+sa.addEventListener('pointerup',()=>di=-1);drawSA();
+</script></body></html>
