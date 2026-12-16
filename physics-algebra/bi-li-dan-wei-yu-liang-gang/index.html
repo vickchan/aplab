@@ -999,9 +999,9 @@ window.setNumTex=function(el,s){
             stem: '有人推导自由落体末速，写出 v = 2gh（g 单位 m/s²，h 单位 m）。用量纲检查它。',
             step1: '右边 2gh 的单位是？',
             opts1: [
-              { t: 'm²/s²', correct: true },
-              { t: 'm/s', correct: false },
-              { t: 'm/s²', correct: false }
+              { text: 'm²/s²', correct: true },
+              { text: 'm/s', correct: false },
+              { text: 'm/s²', correct: false }
             ],
             hint1: '系数 2 无量纲。g 的单位乘 h 的单位：(m/s²) × m = ？',
             verdict: '量纲不对，公式一定错；应为 v = √(2gh)',
@@ -1012,9 +1012,9 @@ window.setNumTex=function(el,s){
             stem: '有人写圆周运动向心力 F = mv/r（m 单位 kg，v 单位 m/s，r 单位 m）。用量纲检查它。',
             step1: '右边 mv/r 的单位是？',
             opts1: [
-              { t: 'kg/s', correct: true },
-              { t: 'kg·m/s²（即 N）', correct: false },
-              { t: 'kg·m/s', correct: false }
+              { text: 'kg/s', correct: true },
+              { text: 'kg·m/s²（即 N）', correct: false },
+              { text: 'kg·m/s', correct: false }
             ],
             hint1: 'kg × (m/s) ÷ m，m 约掉，还剩什么？',
             verdict: '量纲不对，公式一定错；应为 F = mv²/r',
@@ -1413,9 +1413,9 @@ var CURATED = [
             stem: '有人推导自由落体末速，写出 v = 2gh（g 单位 m/s²，h 单位 m）。用量纲检查它。',
             step1: '右边 2gh 的单位是？',
             opts1: [
-              { t: 'm²/s²', correct: true },
-              { t: 'm/s', correct: false },
-              { t: 'm/s²', correct: false }
+              { text: 'm²/s²', correct: true },
+              { text: 'm/s', correct: false },
+              { text: 'm/s²', correct: false }
             ],
             hint1: '系数 2 无量纲。g 的单位乘 h 的单位：(m/s²) × m = ？',
             verdict: '量纲不对，公式一定错；应为 v = √(2gh)',
@@ -1426,9 +1426,9 @@ var CURATED = [
             stem: '有人写圆周运动向心力 F = mv/r（m 单位 kg，v 单位 m/s，r 单位 m）。用量纲检查它。',
             step1: '右边 mv/r 的单位是？',
             opts1: [
-              { t: 'kg/s', correct: true },
-              { t: 'kg·m/s²（即 N）', correct: false },
-              { t: 'kg·m/s', correct: false }
+              { text: 'kg/s', correct: true },
+              { text: 'kg·m/s²（即 N）', correct: false },
+              { text: 'kg·m/s', correct: false }
             ],
             hint1: 'kg × (m/s) ÷ m，m 约掉，还剩什么？',
             verdict: '量纲不对，公式一定错；应为 F = mv²/r',

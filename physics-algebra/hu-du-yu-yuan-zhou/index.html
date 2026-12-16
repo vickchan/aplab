@@ -318,11 +318,15 @@ canvas.lab-canvas:active{cursor:grabbing}
 }
 
 
-canvas#cv-disk{height:460px;flex:1}
-canvas#cv-arc{height:210px}
-@media(max-width:900px){canvas#cv-disk{height:400px}canvas#cv-arc{height:190px}}
-@media(max-width:480px){canvas#cv-disk{height:340px}}
+canvas#cv-disk{height:460px;min-height:420px;flex:none}
+canvas#cv-arc{height:210px;min-height:210px;flex:none}
+@media(max-width:900px){canvas#cv-disk{height:400px;min-height:400px}canvas#cv-arc{height:190px;min-height:190px}}
+@media(max-width:480px){canvas#cv-disk{height:340px;min-height:340px}}
 .lab-left .stat .val{font-size:19px}
+.lab-left .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.lab-left .stat{min-width:0;overflow:hidden}
+.lab-left .stat .lab{overflow-wrap:anywhere}
+.lab-left .stat .val{white-space:normal;overflow-wrap:anywhere}
 
 </style>
 <style id="katex-css">/* KaTeX 0.16.11 CSS — fonts inlined as data URIs (woff2), no external requests */
@@ -2149,7 +2153,7 @@ var CURATED = [
     ctx.strokeStyle = muted; ctx.lineWidth = 1.6; ctx.setLineDash([5, 5]);
     ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R, cy); ctx.stroke();
     ctx.setLineDash([]);
-    label(ctx, '0', cx + R + 18, cy, muted, surface, 'center', fs);
+    label(ctx, '0', Math.min(w - 16, cx + R + 18), cy, muted, surface, 'center', fs);
     // arcs s = r*theta (drawn for current turn; full turns noted in readout)
     function arc(radius, color, widthPx) {
       ctx.strokeStyle = color; ctx.lineWidth = widthPx; ctx.lineCap = 'round';
@@ -2198,26 +2202,43 @@ var CURATED = [
     ctx.fillStyle = IN_COLOR;
     ctx.beginPath(); ctx.arc(qx, qy, 7, 0, TAU); ctx.fill();
     ctx.strokeStyle = surface; ctx.lineWidth = 2.2; ctx.stroke();
-    // labels: theta near center, s and v for both radii
-    var thR = R * 0.30;
-    label(ctx, 'θ=' + fmt(state.theta) + ' rad',
-          cx + thR * Math.cos(th / 2) + 26, cy - thR * Math.sin(th / 2),
-          accent, surface, 'center', fs, accent);
-    function clampLabel(text, x, y, color) {
+    // labels: theta near center; outer/inner s+v in fixed corner slots
+    // (top-right / bottom-left, two lines, leader to arc midpoint) so the
+    // two long labels can never overlap each other at any theta.
+    function labelBox(lines, cx2, cy2, color) {
       ctx.font = '700 ' + fs + 'px ' + MIX_FONT;
-      var half = ctx.measureText(text).width / 2 + 12;
-      var lx = Math.max(half + 4, Math.min(w - half - 4, x));
-      var ly = Math.max(fs + 8, Math.min(h - fs - 8, y));
-      return label(ctx, text, lx, ly, color, surface, 'center', fs, color);
+      var tw = 0;
+      lines.forEach(function (t) { tw = Math.max(tw, ctx.measureText(t).width); });
+      var padX = Math.round(fs * 0.45), lineH = Math.round(fs * 1.45);
+      var bw = tw + padX * 2, bh = lineH * lines.length + 6;
+      var bx = Math.max(4, Math.min(w - 4 - bw, cx2 - bw / 2));
+      var by = Math.max(4, Math.min(h - 4 - bh, cy2 - bh / 2));
+      ctx.fillStyle = surface;
+      ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 6); ctx.fill();
+      ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      lines.forEach(function (t, i) {
+        ctx.fillText(t, bx + bw / 2, by + bh / 2 + (i - (lines.length - 1) / 2) * lineH + 0.5);
+      });
+      return { x: bx, y: by, w: bw, h: bh };
     }
     var sOut = R_OUT * state.theta, sIn = R_IN * state.theta;
     var midA = th / 2;
-    var outBox = clampLabel('外 s=' + fmt(sOut) + ' m，v=' + fmt(state.omega * R_OUT) + ' m/s',
-      cx + (R + 30) * Math.cos(midA), cy - (R + 30) * Math.sin(midA), OUT_COLOR);
+    var outBox = labelBox(['外圈 s=' + fmt(sOut) + ' m', 'v=' + fmt(state.omega * R_OUT) + ' m/s'],
+      Math.min(w - 68, cx + R + 72), Math.max(24, cy - R - 28), OUT_COLOR);
     leader(ctx, cx + R * Math.cos(midA), cy - R * Math.sin(midA), outBox, OUT_COLOR);
-    var inBox = clampLabel('内 s=' + fmt(sIn) + ' m，v=' + fmt(state.omega * R_IN) + ' m/s',
-      cx + (rIn + 34) * Math.cos(midA + 0.9), cy - (rIn + 34) * Math.sin(midA + 0.9), IN_COLOR);
+    var inBox = labelBox(['内圈 s=' + fmt(sIn) + ' m', 'v=' + fmt(state.omega * R_IN) + ' m/s'],
+      Math.max(68, cx - R - 72), Math.min(h - 24, cy + R + 28), IN_COLOR);
     leader(ctx, cx + rIn * Math.cos(midA), cy - rIn * Math.sin(midA), inBox, IN_COLOR);
+    var thR = R * 0.42;
+    ctx.font = '700 ' + fs + 'px ' + MIX_FONT;
+    var thText = 'θ=' + fmt(state.theta) + ' rad';
+    var thHalf = ctx.measureText(thText).width / 2 + 12;
+    var thX = Math.max(thHalf + 4, Math.min(w - thHalf - 4,
+      cx + thR * Math.cos(th / 2) + 30));
+    var thY = Math.max(fs + 10, Math.min(h - fs - 10,
+      cy - thR * Math.sin(th / 2)));
+    label(ctx, thText, thX, thY, accent, surface, 'center', fs, accent);
   }
 
   function drawArc() {
@@ -2250,16 +2271,16 @@ var CURATED = [
     label(ctx, '4π', X(4 * Math.PI), h - 16, muted, surface, 'center', fs);
     label(ctx, 'θ', w - 16, padT - 6, muted, surface, 'center', fs + 4);
     label(ctx, 's / m', padL - 6, padT - 6, muted, surface, 'center', fs);
-    label(ctx, '外 r=0.40', Math.min(w - 70, X(thMax) - 40), Y(R_OUT * thMax) - 4, OUT_COLOR, surface, 'center', fs, OUT_COLOR);
-    label(ctx, '内 r=0.20', Math.min(w - 70, X(thMax) - 40), Y(R_IN * thMax) + 16, IN_COLOR, surface, 'center', fs, IN_COLOR);
+    label(ctx, '外 r=0.40', Math.min(w - 96, X(thMax) - 66), Y(R_OUT * thMax) - 2, OUT_COLOR, surface, 'center', fs, OUT_COLOR);
+    label(ctx, '内 r=0.20', Math.min(w - 96, X(thMax) - 66), Y(R_IN * thMax) + 18, IN_COLOR, surface, 'center', fs, IN_COLOR);
   }
 
   function updateReadouts() {
     var th = state.theta;
     document.getElementById('omega-out').textContent = fmt(state.omega, 1) + ' rad/s';
     document.getElementById('theta-out').textContent = fmt(th) + ' rad';
-    document.getElementById('stat-theta').textContent =
-      fmt(th) + ' rad / ' + fmt(th * 180 / Math.PI, 0) + '°';
+    document.getElementById('stat-theta').innerHTML =
+      fmt(th) + ' rad<br>' + fmt(th * 180 / Math.PI, 0) + '°';
     document.getElementById('stat-period').textContent = fmt(TAU / state.omega) + ' s';
     document.getElementById('stat-s-out').textContent = fmt(R_OUT * th) + ' m';
     document.getElementById('stat-s-in').textContent = fmt(R_IN * th) + ' m';
