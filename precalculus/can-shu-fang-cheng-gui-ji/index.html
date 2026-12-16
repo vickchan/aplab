@@ -799,7 +799,7 @@ var TEMPLATES = [
     id: 'eliminate-linear', level: 'L1', tag: '消参',
     gen: function (rng) {
       var c = pick(rng, [
-        { a: 2, b: 1, m: 3, k: 0 }, { a: 1, b: 0, m: 2, k: 5 },
+        { a: 2, b: 1, m: 3, k: 0 }, { a: 1, b: 1, m: 2, k: 5 },
         { a: 3, b: -1, m: 1, k: 4 }, { a: 2, b: 4, m: -1, k: 6 }]);
       // x = a t + b, y = m t + k => y = (m/a)(x-b)+k ; 斜率 m/a
       var slope = c.m / c.a;
@@ -860,13 +860,13 @@ var TEMPLATES = [
     id: 'start-end-point', level: 'L1', tag: '起点与终点',
     gen: function (rng) {
       var c = pick(rng, [
-        { xe: 't^2', ye: '2t', t1: 3 }, { xe: '3t', ye: 't^2-1', t1: 2 },
-        { xe: '2t+1', ye: '4-t', t1: 4 }, { xe: 't^2-2t', ye: 't+3', t1: 3 }]);
+        { xe: 't^2', ye: '2t+1', t1: 3 }, { xe: '3t', ye: 't^2-1', t1: 2 },
+        { xe: '2t+1', ye: '5-t', t1: 4 }, { xe: 't^2-2t', ye: 't+3', t1: 3 }]);
       function ev(e, t) {
         // 只对上面写死的表达式求值（逐个匹配，避免 eval）
         var table = {
-          't^2': t * t, '2t': 2 * t, '3t': 3 * t, 't^2-1': t * t - 1,
-          '2t+1': 2 * t + 1, '4-t': 4 - t, 't^2-2t': t * t - 2 * t, 't+3': t + 3
+          't^2': t * t, '2t+1': 2 * t + 1, '3t': 3 * t, 't^2-1': t * t - 1,
+          '5-t': 5 - t, 't^2-2t': t * t - 2 * t, 't+3': t + 3
         };
         return table[e];
       }
@@ -1262,7 +1262,7 @@ var TEMPLATES = [
     id: 'eliminate-linear', level: 'L1', tag: '消参',
     gen: function (rng) {
       var c = pick(rng, [
-        { a: 2, b: 1, m: 3, k: 0 }, { a: 1, b: 0, m: 2, k: 5 },
+        { a: 2, b: 1, m: 3, k: 0 }, { a: 1, b: 1, m: 2, k: 5 },
         { a: 3, b: -1, m: 1, k: 4 }, { a: 2, b: 4, m: -1, k: 6 }]);
       // x = a t + b, y = m t + k => y = (m/a)(x-b)+k ; 斜率 m/a
       var slope = c.m / c.a;
@@ -1323,13 +1323,13 @@ var TEMPLATES = [
     id: 'start-end-point', level: 'L1', tag: '起点与终点',
     gen: function (rng) {
       var c = pick(rng, [
-        { xe: 't^2', ye: '2t', t1: 3 }, { xe: '3t', ye: 't^2-1', t1: 2 },
-        { xe: '2t+1', ye: '4-t', t1: 4 }, { xe: 't^2-2t', ye: 't+3', t1: 3 }]);
+        { xe: 't^2', ye: '2t+1', t1: 3 }, { xe: '3t', ye: 't^2-1', t1: 2 },
+        { xe: '2t+1', ye: '5-t', t1: 4 }, { xe: 't^2-2t', ye: 't+3', t1: 3 }]);
       function ev(e, t) {
         // 只对上面写死的表达式求值（逐个匹配，避免 eval）
         var table = {
-          't^2': t * t, '2t': 2 * t, '3t': 3 * t, 't^2-1': t * t - 1,
-          '2t+1': 2 * t + 1, '4-t': 4 - t, 't^2-2t': t * t - 2 * t, 't+3': t + 3
+          't^2': t * t, '2t+1': 2 * t + 1, '3t': 3 * t, 't^2-1': t * t - 1,
+          '5-t': 5 - t, 't^2-2t': t * t - 2 * t, 't+3': t + 3
         };
         return table[e];
       }
