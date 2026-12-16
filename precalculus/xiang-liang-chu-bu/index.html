@@ -782,8 +782,18 @@ var TEMPLATES = [
         stemHTML: '已知 ' + tex('\\vec a=' + vTex(a)) + '，' + tex('\\vec b=' + vTex(b)) +
           '，求 ' + tex('\\vec a' + (sub ? '-' : '+') + '\\vec b') + '。',
         type: 'choice',
-        choices: ch3(tex(vTex(res)),
-          [tex(vTex(wrong1)), tex(vTex([res[1], res[0]])), tex(vTex([-res[0], -res[1]]))]),
+        choices: ch3(tex(vTex(res)), (function () {
+          var cand = [wrong1, [res[1], res[0]], [-res[0], -res[1]],
+                      [res[0] + 1, res[1]], [res[0], res[1] + 1], [-res[1], res[0]]];
+          var seen = {}, out = [];
+          cand.forEach(function (v) {
+            var key = v[0] + ',' + v[1];
+            if (key !== res[0] + ',' + res[1] && !seen[key] && out.length < 3) {
+              seen[key] = 1; out.push(tex(vTex(v)));
+            }
+          });
+          return out;
+        })()),
         hint: '分量对应' + (sub ? '相减' : '相加') + '：x 分量与 x 分量、y 分量与 y 分量，别交叉。',
         solutionSteps: [
           tex('\\vec a' + (sub ? '-' : '+') + '\\vec b=(' + a[0] + (sub ? '-' : '+') +
@@ -805,7 +815,7 @@ var TEMPLATES = [
         choices: ch3(tex('(' + fmtC(res[0]) + ',\\ ' + fmtC(res[1]) + ')'),
           [tex('(' + fmtC(a[0] + k) + ',\\ ' + fmtC(a[1] + k) + ')'),
            tex('(' + fmtC(-res[0]) + ',\\ ' + fmtC(-res[1]) + ')'),
-           tex('(' + fmtC(res[1]) + ',\\ ' + fmtC(res[0]) + ')')]),
+           tex('(' + fmtC(res[0]) + ',\\ ' + fmtC(-res[1]) + ')')]),
         hint: '数乘是每个分量都乘 k，不是每个分量加 k。',
         solutionSteps: [
           tex(k + '\\vec a=(' + k + '\\times ' + a[0] + ',\\ ' + k + '\\times ' + a[1] +
@@ -1025,7 +1035,7 @@ var TEMPLATES = [
           { prompt: '第 2 步：点积 a·b 是多少？（垂直判据）',
             choices: ch3(String(c.a[0] * c.b[0] + c.a[1] * c.b[1]),
               [String(c.a[0] * c.b[1] + c.a[1] * c.b[0]),
-               String(Math.abs(c.a[0] * c.b[0] + c.a[1] * c.b[1]) + 2)]),
+               String(Math.abs(c.a[0] * c.b[0] + c.a[1] * c.b[1]) + 3)]),
             hint: 'a·b = x₁x₂ + y₁y₂，对应分量相乘再相加。' },
           { prompt: '第 3 步：结论是？',
             choices: ch3(c.rel, others),
@@ -1185,8 +1195,18 @@ var TEMPLATES = [
         stemHTML: '已知 ' + tex('\\vec a=' + vTex(a)) + '，' + tex('\\vec b=' + vTex(b)) +
           '，求 ' + tex('\\vec a' + (sub ? '-' : '+') + '\\vec b') + '。',
         type: 'choice',
-        choices: ch3(tex(vTex(res)),
-          [tex(vTex(wrong1)), tex(vTex([res[1], res[0]])), tex(vTex([-res[0], -res[1]]))]),
+        choices: ch3(tex(vTex(res)), (function () {
+          var cand = [wrong1, [res[1], res[0]], [-res[0], -res[1]],
+                      [res[0] + 1, res[1]], [res[0], res[1] + 1], [-res[1], res[0]]];
+          var seen = {}, out = [];
+          cand.forEach(function (v) {
+            var key = v[0] + ',' + v[1];
+            if (key !== res[0] + ',' + res[1] && !seen[key] && out.length < 3) {
+              seen[key] = 1; out.push(tex(vTex(v)));
+            }
+          });
+          return out;
+        })()),
         hint: '分量对应' + (sub ? '相减' : '相加') + '：x 分量与 x 分量、y 分量与 y 分量，别交叉。',
         solutionSteps: [
           tex('\\vec a' + (sub ? '-' : '+') + '\\vec b=(' + a[0] + (sub ? '-' : '+') +
@@ -1208,7 +1228,7 @@ var TEMPLATES = [
         choices: ch3(tex('(' + fmtC(res[0]) + ',\\ ' + fmtC(res[1]) + ')'),
           [tex('(' + fmtC(a[0] + k) + ',\\ ' + fmtC(a[1] + k) + ')'),
            tex('(' + fmtC(-res[0]) + ',\\ ' + fmtC(-res[1]) + ')'),
-           tex('(' + fmtC(res[1]) + ',\\ ' + fmtC(res[0]) + ')')]),
+           tex('(' + fmtC(res[0]) + ',\\ ' + fmtC(-res[1]) + ')')]),
         hint: '数乘是每个分量都乘 k，不是每个分量加 k。',
         solutionSteps: [
           tex(k + '\\vec a=(' + k + '\\times ' + a[0] + ',\\ ' + k + '\\times ' + a[1] +
@@ -1428,7 +1448,7 @@ var TEMPLATES = [
           { prompt: '第 2 步：点积 a·b 是多少？（垂直判据）',
             choices: ch3(String(c.a[0] * c.b[0] + c.a[1] * c.b[1]),
               [String(c.a[0] * c.b[1] + c.a[1] * c.b[0]),
-               String(Math.abs(c.a[0] * c.b[0] + c.a[1] * c.b[1]) + 2)]),
+               String(Math.abs(c.a[0] * c.b[0] + c.a[1] * c.b[1]) + 3)]),
             hint: 'a·b = x₁x₂ + y₁y₂，对应分量相乘再相加。' },
           { prompt: '第 3 步：结论是？',
             choices: ch3(c.rel, others),
