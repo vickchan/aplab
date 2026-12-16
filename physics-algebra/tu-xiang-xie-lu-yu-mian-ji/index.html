@@ -864,7 +864,7 @@ window.setNumTex=function(el,s){
     {
       id: 'vt-displacement-steps', level: 'L2', tag: 'v-t 图求位移（步骤）',
       gen: function (rng) {
-        var a = ri(rng, 0, 4), b = a + ri(rng, 2, 6), t = pick(rng, [4, 5, 6, 10]);
+        var a = ri(rng, 1, 4), b = a + ri(rng, 2, 6), t = pick(rng, [4, 5, 6, 10]); // a>=1: a=0 时梯形退化为三角形且干扰项与正确答案相等
         var area = (a + b) / 2 * t;
         var wrong1 = b * t, wrong2 = (b - a) * t / 2;
         return {

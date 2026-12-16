@@ -318,9 +318,9 @@ canvas.lab-canvas:active{cursor:grabbing}
 }
 
 
-canvas#cv-ladder{height:560px;flex:1}
-@media(max-width:900px){canvas#cv-ladder{height:430px}}
-@media(max-width:480px){canvas#cv-ladder{height:380px}}
+canvas#cv-ladder{height:560px;min-height:480px;flex:none}
+@media(max-width:900px){canvas#cv-ladder{height:430px;min-height:430px}}
+@media(max-width:480px){canvas#cv-ladder{height:380px;min-height:380px}}
 .lab-left .stat .val{font-size:19px}
 .fermi-q{font-weight:700;font-size:16.5px;margin-bottom:10px}
 .fermi-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
@@ -2137,64 +2137,138 @@ var CURATED = [
     return { x: bx, y: by, w: tw + padX * 2, h: bh };
   }
 
+  function labelBox(ctx, lines, cx, cy, color, bg, fs, border) {
+    ctx.font = '700 ' + fs + 'px ' + MIX_FONT;
+    var tw = 0;
+    lines.forEach(function (t) { tw = Math.max(tw, ctx.measureText(t).width); });
+    var padX = Math.round(fs * 0.45), lineH = Math.round(fs * 1.45);
+    var bw = tw + padX * 2, bh = lineH * lines.length + 6;
+    var bx = cx - bw / 2, by = cy - bh / 2;
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bw, bh, 6);
+    ctx.fill();
+    if (border) { ctx.strokeStyle = border; ctx.lineWidth = 1.6; ctx.stroke(); }
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    lines.forEach(function (t, i) {
+      ctx.fillText(t, cx, cy + (i - (lines.length - 1) / 2) * lineH + 0.5);
+    });
+    return { x: bx, y: by, w: bw, h: bh, cx: cx, cy: cy };
+  }
+  function boxSize(ctx, lines, fs) {
+    ctx.font = '700 ' + fs + 'px ' + MIX_FONT;
+    var tw = 0;
+    lines.forEach(function (t) { tw = Math.max(tw, ctx.measureText(t).width); });
+    return { w: tw + Math.round(fs * 0.45) * 2,
+             h: Math.round(fs * 1.45) * lines.length + 6 };
+  }
+
   function draw() {
     var s = setupCanvas(cv), ctx = s.ctx, w = s.w, h = s.h;
     var muted = cssVar('--muted'), line = cssVar('--line');
     var accent = cssVar('--accent'), surface = cssVar('--surface'), ink = cssVar('--ink');
-    var padT = 30, padB = 30;
-    var axisX = Math.round(w * 0.42);
-    var fs = Math.max(12, Math.min(15, Math.round(h * 0.027)));
+    // 窄画布（录制/手机）用两行短标签 + 纵向避让，避免长标签截断/重叠/压指数刻度
+    var narrow = w < 620;
+    var fs = w < 420 ? 10.5 : (narrow ? 11.5 : Math.max(12, Math.min(15, Math.round(h * 0.027))));
+    var padT = 42, padB = 28;
+    var axisX = Math.round(w * (narrow ? 0.5 : 0.42));
     function Y(log) { return padT + (h - padT - padB) * (LOG_MAX - log) / (LOG_MAX - LOG_MIN); }
     ctx.clearRect(0, 0, w, h);
-    // exponent gridlines
+    // exponent gridlines + labels (left column reserved, landmark boxes stay right of x=44)
+    var expStep = h < 340 ? 2 : 1; // short canvas: label every 2 decades so labels do not stack
     for (var e = -10; e <= 7; e++) {
       ctx.strokeStyle = line; ctx.lineWidth = e === 0 ? 2 : 1.1;
-      ctx.beginPath(); ctx.moveTo(70, Y(e)); ctx.lineTo(w - 16, Y(e)); ctx.stroke();
-      label(ctx, '10' + sup(e), 62, Y(e), muted, surface, 'right', fs);
+      ctx.beginPath(); ctx.moveTo(48, Y(e)); ctx.lineTo(w - 12, Y(e)); ctx.stroke();
+      if ((e + 10) % expStep === 0) {
+        label(ctx, '10' + sup(e), 40, Y(e), muted, surface, 'right', fs);
+      }
     }
     // axis
     ctx.strokeStyle = muted; ctx.lineWidth = 2.4;
-    ctx.beginPath(); ctx.moveTo(axisX, padT - 8); ctx.lineTo(axisX, h - padB + 8); ctx.stroke();
-    label(ctx, '长度 L（对数轴，每格 ×10）', axisX + 10, 16, accent, surface, 'left', fs);
+    ctx.beginPath(); ctx.moveTo(axisX, padT - 6); ctx.lineTo(axisX, h - padB + 6); ctx.stroke();
+    // title top-left, current value fixed top-right on narrow canvas (no collision with landmarks)
+    var titleSize = boxSize(ctx, ['对数轴：每格 ×10'], fs);
+    labelBox(ctx, ['对数轴：每格 ×10'], 6 + titleSize.w / 2, 17, accent, surface, fs, null);
     // current marker line first, so landmark labels draw over it
     var curY = Y(state.log);
     ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
-    ctx.beginPath(); ctx.moveTo(70, curY); ctx.lineTo(w - 16, curY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(48, curY); ctx.lineTo(w - 12, curY); ctx.stroke();
     ctx.setLineDash([]);
-    // landmarks alternating sides
-    LANDMARKS.forEach(function (lm, i) {
-      var y = Y(Math.log10(lm.L));
-      var right = i % 2 === 0;
-      ctx.fillStyle = accent;
-      ctx.beginPath(); ctx.arc(axisX, y, 5.5, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = surface; ctx.lineWidth = 2; ctx.stroke();
-      var text = lm.name + ' ' + lm.text;
-      if (right) {
-        ctx.strokeStyle = accent; ctx.lineWidth = 1.3;
-        ctx.beginPath(); ctx.moveTo(axisX + 6, y); ctx.lineTo(axisX + 26, y); ctx.stroke();
-        label(ctx, text, axisX + 32, y, ink, surface, 'left', fs, accent);
-      } else {
-        ctx.strokeStyle = accent; ctx.lineWidth = 1.3;
-        ctx.beginPath(); ctx.moveTo(axisX - 6, y); ctx.lineTo(axisX - 26, y); ctx.stroke();
-        // keep left labels clear of exponent labels: clamp inside canvas
-        ctx.font = '700 ' + fs + 'px ' + MIX_FONT;
-        var tw = ctx.measureText(text).width;
-        var lx = Math.max(tw + 14, axisX - 32);
-        label(ctx, text, lx, y, ink, surface, 'right', fs, accent);
-      }
+    // landmarks alternating sides, vertical de-overlap per side
+    var SHORT = { '珠穆朗玛峰高': '珠穆朗玛峰', '足球场长': '足球场', '教学楼高': '教学楼',
+                  '蚂蚁体长': '蚂蚁', '头发直径': '头发' };
+    var items = LANDMARKS.map(function (lm, i) {
+      var lines = narrow ? [SHORT[lm.name] || lm.name, lm.text] : [lm.name + ' ' + lm.text];
+      var size = boxSize(ctx, lines, fs);
+      return { lm: lm, y0: Y(Math.log10(lm.L)), right: i % 2 === 0,
+               lines: lines, bw: size.w, bh: size.h, cy: Y(Math.log10(lm.L)) };
     });
-    // current marker
+    [true, false].forEach(function (right) {
+      var side = items.filter(function (it) { return it.right === right; })
+                      .sort(function (a, b) { return a.y0 - b.y0; });
+      var gap = side.length ? side[0].bh + 4 : 0;
+      if (side.length > 1) {
+        var avail = (h - 6 - side[0].bh / 2) - (34 + side[0].bh / 2);
+        gap = Math.min(gap, Math.max(18, avail / (side.length - 1)));
+      }
+      var top = 34 + (side.length ? side[0].bh / 2 : 0);
+      var bottom = h - 6 - (side.length ? side[0].bh / 2 : 0);
+      side.forEach(function (it, i) {
+        it.cy = Math.max(it.y0, top, i ? side[i - 1].cy + gap : -1e9);
+      });
+      for (var i = side.length - 1; i >= 0; i--) {
+        side[i].cy = Math.min(side[i].cy, bottom,
+                              i + 1 < side.length ? side[i + 1].cy - gap : 1e9);
+      }
+      side.forEach(function (it) { it.cy = Math.max(it.cy, top); });
+    });
+    var boxes = [];
+    items.forEach(function (it) {
+      var cx = it.right ? axisX + 18 + it.bw / 2 : axisX - 18 - it.bw / 2;
+      cx = Math.max(44 + it.bw / 2, Math.min(w - 4 - it.bw / 2, cx));
+      // leader line from landmark point to nearest box edge
+      var ex = it.right ? cx - it.bw / 2 : cx + it.bw / 2;
+      var ey = Math.max(it.cy - it.bh / 2, Math.min(it.cy + it.bh / 2, it.y0));
+      ctx.strokeStyle = accent; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(axisX + (it.right ? 6 : -6), it.y0);
+      ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(axisX, it.y0, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = surface; ctx.lineWidth = 2; ctx.stroke();
+      boxes.push(labelBox(ctx, it.lines, cx, it.cy, ink, surface, fs, accent));
+    });
+    // current marker + value label
     var L = Math.pow(10, state.log);
-    var y = curY;
     ctx.fillStyle = '#c0392b';
-    ctx.beginPath(); ctx.arc(axisX, y, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(axisX, curY, 9, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = surface; ctx.lineWidth = 2.5; ctx.stroke();
     var text = 'L = ' + sci(L);
-    ctx.font = '700 ' + fs + 'px ' + MIX_FONT;
-    var halfW = ctx.measureText(text).width / 2 + 12;
-    var lx = Math.max(halfW + 4, Math.min(w - halfW - 4, axisX + 130));
-    var ly = Math.max(fs + 10, Math.min(h - fs - 10, y - 30));
-    label(ctx, text, lx, ly, '#c0392b', surface, 'center', fs, '#c0392b');
+    if (narrow) {
+      var cs = boxSize(ctx, [text], fs + 0.5);
+      labelBox(ctx, [text], w - 4 - cs.w / 2, 17, '#c0392b', surface, fs + 0.5, '#c0392b');
+    } else {
+      var csize = boxSize(ctx, [text], fs);
+      var cands = [[130, -36], [130, 36], [-130, -36], [-130, 36],
+                   [130, -72], [130, 72], [-130, -72], [-130, 72], [0, -56], [0, 56]];
+      var placed = null;
+      for (var ci = 0; ci < cands.length && !placed; ci++) {
+        var cx2 = axisX + cands[ci][0], cy2 = curY + cands[ci][1];
+        var bx = cx2 - csize.w / 2, by = cy2 - csize.h / 2;
+        if (bx < 44 || bx + csize.w > w - 4 || by < 32 || by + csize.h > h - 4) continue;
+        var hit = boxes.some(function (b) {
+          return bx < b.x + b.w + 3 && bx + csize.w + 3 > b.x &&
+                 by < b.y + b.h + 3 && by + csize.h + 3 > b.y;
+        });
+        if (!hit) placed = [cx2, cy2];
+      }
+      if (!placed) placed = [Math.max(44 + csize.w / 2, Math.min(w - 4 - csize.w / 2, axisX + 130)),
+                             Math.max(32 + csize.h / 2, Math.min(h - 4 - csize.h / 2, curY - 36))];
+      ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(axisX, curY); ctx.lineTo(placed[0], placed[1]); ctx.stroke();
+      labelBox(ctx, [text], placed[0], placed[1], '#c0392b', surface, fs, '#c0392b');
+    }
   }
 
   function nearest() {

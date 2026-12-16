@@ -997,7 +997,7 @@ window.setNumTex=function(el,s){
               choices: [
                 { text: fmtNum(c.v2 / c.v1, 3), correct: true },
                 { text: fmtNum(c.v1 / c.v2, 2), correct: false },
-                { text: fmtNum((c.v1 - c.v2) / c.v1, 2), correct: false }
+                { text: fmtNum((c.v1 - c.v2) / c.v2, 2), correct: false }
               ],
               hint: '衰减只看比值：' + fmtNum(c.v2, 1) + ' ÷ ' + fmtNum(c.v1, 1) + '。'
             },
@@ -1399,7 +1399,7 @@ var CURATED = [
               choices: [
                 { text: fmtNum(c.v2 / c.v1, 3), correct: true },
                 { text: fmtNum(c.v1 / c.v2, 2), correct: false },
-                { text: fmtNum((c.v1 - c.v2) / c.v1, 2), correct: false }
+                { text: fmtNum((c.v1 - c.v2) / c.v2, 2), correct: false }
               ],
               hint: '衰减只看比值：' + fmtNum(c.v2, 1) + ' ÷ ' + fmtNum(c.v1, 1) + '。'
             },
