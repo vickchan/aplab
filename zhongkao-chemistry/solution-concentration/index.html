@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>溶液·浓度与配制 · 中考化学桥接</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f3ec;color:#1e2833;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 70px}
+.brand{color:#0B5A54;font-weight:700;letter-spacing:.14em;font-size:13px}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(24px,4.4vw,34px);margin:4px 0 6px}
+.sub{color:#5c6a77;margin:0 0 22px}
+.card{background:#fffdf8;border:1px solid #ddd3bf;border-radius:14px;padding:20px 22px;margin:16px 0;box-shadow:0 4px 14px rgba(46,38,20,.06)}
+h2{font-family:"Noto Serif SC",serif;font-size:20px;margin:0 0 10px}
+input[type=range]{width:100%;accent-color:#0e6e5c;height:28px}
+.readout{font-size:17px;font-weight:700;background:#eef5f1;border-radius:10px;padding:12px 14px;margin-top:10px}
+.bar{height:22px;background:#e8e0cd;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:#0e6e5c;transition:width .15s}
+.q{margin:14px 0}.q p{margin:0 0 6px;font-weight:700}
+.q label{display:block;padding:6px 10px;border:1px solid #ddd3bf;border-radius:8px;margin:5px 0;cursor:pointer;background:#fff}
+button{background:#0B5A54;color:#fff;border:0;border-radius:9px;padding:10px 22px;font-size:15px;cursor:pointer}
+.fb{margin-top:10px;font-size:14.5px}.ok{color:#0e6e5c;font-weight:700}.no{color:#b3402a;font-weight:700}
+a{color:#0B5A54}footer{color:#5c6a77;font-size:13px;margin-top:36px}
+@media(prefers-color-scheme:dark){body{background:#13171c;color:#ece7db}.card{background:#1b2129;border-color:#313c48}.sub,footer{color:#9fabb8}.readout{background:#16241f}.q label{background:#13171c;border-color:#313c48}.bar{background:#313c48}}</style></head>
+<body><div class="wrap">
+<div class="brand">天边一只雁 · 中考化学桥接</div>
+<h1>溶液·浓度与配制</h1><p class="sub">量筒看错一眼，浓度为什么偏了？——溶质质量分数与误差方向</p>
+<div class="card"><h2>先看现象</h2><p>配制 10% 氯化钠溶液：10 g 氯化钠溶于 90 g 水，10 ÷ 100 = 10%，谁都会算。可 2024 年河南中考问：量取水时<b>俯视</b>量筒读数，质量分数会怎样？公式没变，浓度却偏了——偏在哪一步？</p></div>
+<div class="card"><h2>亲手实验</h2><p>拖动滑杆改变读数偏差（正数 = 俯视，读数比实际液面偏大；负数 = 仰视）。溶质始终 10 g，看实际水量与质量分数怎样变。</p>
+<label>读数偏差：<b id="dv">+5</b> g（读数 − 实际）</label>
+<input type="range" id="d" min="-10" max="10" step="1" value="5">
+<div class="bar"><i id="wb" style="width:85%"></i></div>
+<div class="readout" id="readout"></div></div>
+<div class="card"><h2>概念收束</h2><p>溶质质量分数 = 溶质质量 ÷ 溶液质量。配制四步：计算、称量、量取、溶解。误差判断走链条：<b>读数偏大 ≠ 水量偏大</b>——读数偏大，导致实际水量偏小，浓度偏大。方向题先认清分子分母谁变、谁不变。</p>
+<p>2018 年上海中考海水晒盐：100 g 海水含氯化钠 2.7 g、水 96.5 g，氯化钠质量分数 = 2.7 ÷ 100 = 2.7%。注意溶解度的分母是 <b>100 g 水</b>，不是 100 g 溶液——这是溶液两集共同的易错点。</p></div>
+<div class="card"><h2>三层自测</h2><div id="quiz"></div>
+<button id="check">判分</button><div class="fb" id="fb"></div></div>
+<footer><a href="../../">← 回 AP Lab 目录</a> · 原创互动讲解；真题出处见页内标注，数字与原题一致。</footer>
+</div><script>
+const d=document.getElementById('d');
+function upd(){const dev=+d.value;document.getElementById('dv').textContent=(dev>0?'+':'')+dev;
+const water=90-dev,w=10/(10+water)*100;
+document.getElementById('wb').style.width=water+'%';
+const dir=dev>0?'俯视：读数偏大 → 为凑到刻度，实际倒入的水偏小 → 浓度<b>偏大</b>':(dev<0?'仰视：读数偏小 → 实际倒入的水偏大 → 浓度<b>偏小</b>':'平视：读数准确，浓度正好 10%');
+document.getElementById('readout').innerHTML='实际水量 = 90 − ('+dev+') = '+water+' g；质量分数 = 10 ÷ (10 + '+water+') = <b>'+w.toFixed(1)+'%</b>。'+dir+'。';}
+d.oninput=upd;upd();
+const QUIZ=[{"level": "L1 熟练", "q": "10 g 氯化钠溶于 90 g 水，溶质质量分数是？", "opts": ["9%", "10%", "11.1%"], "ans": 1, "why": "10 ÷ (10+90) = 10%，分母是溶液质量。"}, {"level": "L2 衔接", "q": "量取水时俯视量筒读数，配得溶液的质量分数？", "opts": ["偏大", "偏小", "不变"], "ans": 0, "why": "俯视读数偏大，实际水量偏小，分母变小，浓度偏大（河南题选 A）。"}, {"level": "L3 挑战", "q": "100 g 海水含氯化钠 2.7 g、水 96.5 g。20 ℃ 氯化钠溶解度 36.0 g/100 g 水，蒸发多少克水后开始析出？", "opts": ["蒸发超过 89.0 g", "蒸发超过 92.5 g", "蒸发超过 96.5 g"], "ans": 0, "why": "2.7 g 氯化钠恰好饱和需水 7.5 g，蒸发量 > 96.5 − 7.5 = 89.0 g 时析出。"}];
+const qz=document.getElementById('quiz');
+QUIZ.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+d.innerHTML='<p>'+q.level+' · '+q.q+'</p>'+q.opts.map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>').join('');
+qz.appendChild(d);});
+document.getElementById('check').onclick=()=>{let s=0,out=[];
+QUIZ.forEach((q,i)=>{const sel=document.querySelector('input[name=q'+i+']:checked');
+const v=sel?+sel.value:-1;const right=v===q.ans;if(right)s++;
+out.push('<p><span class="'+(right?'ok':'no')+'">'+(right?'✓ 答对':'✗ 答错')+'</span> '+q.level+'：'+q.why+'</p>');});
+document.getElementById('fb').innerHTML='<p><b>得分 '+s+' / '+QUIZ.length+'</b></p>'+out.join('');};
+</script></body></html>

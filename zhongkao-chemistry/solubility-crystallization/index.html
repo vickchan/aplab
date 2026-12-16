@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>溶解度与结晶 · 中考化学桥接</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f3ec;color:#1e2833;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 70px}
+.brand{color:#0B5A54;font-weight:700;letter-spacing:.14em;font-size:13px}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(24px,4.4vw,34px);margin:4px 0 6px}
+.sub{color:#5c6a77;margin:0 0 22px}
+.card{background:#fffdf8;border:1px solid #ddd3bf;border-radius:14px;padding:20px 22px;margin:16px 0;box-shadow:0 4px 14px rgba(46,38,20,.06)}
+h2{font-family:"Noto Serif SC",serif;font-size:20px;margin:0 0 10px}
+input[type=range]{width:100%;accent-color:#0e6e5c;height:28px}
+.readout{font-size:17px;font-weight:700;background:#eef5f1;border-radius:10px;padding:12px 14px;margin-top:10px}
+.bar{height:22px;background:#e8e0cd;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:#0e6e5c;transition:width .15s}
+.q{margin:14px 0}.q p{margin:0 0 6px;font-weight:700}
+.q label{display:block;padding:6px 10px;border:1px solid #ddd3bf;border-radius:8px;margin:5px 0;cursor:pointer;background:#fff}
+button{background:#0B5A54;color:#fff;border:0;border-radius:9px;padding:10px 22px;font-size:15px;cursor:pointer}
+.fb{margin-top:10px;font-size:14.5px}.ok{color:#0e6e5c;font-weight:700}.no{color:#b3402a;font-weight:700}
+a{color:#0B5A54}footer{color:#5c6a77;font-size:13px;margin-top:36px}
+@media(prefers-color-scheme:dark){body{background:#13171c;color:#ece7db}.card{background:#1b2129;border-color:#313c48}.sub,footer{color:#9fabb8}.readout{background:#16241f}.q label{background:#13171c;border-color:#313c48}.bar{background:#313c48}}</style></head>
+<body><div class="wrap">
+<div class="brand">天边一只雁 · 中考化学桥接</div>
+<h1>溶解度与结晶</h1><p class="sub">海水蒸发多少克盐才析出？——溶解度、饱和与结晶方法</p>
+<div class="card"><h2>先看现象</h2><p>海水晒盐：水蒸发着蒸发着，盐自己「跳」出来了。100 g 海水里只有 2.7 g 氯化钠、96.5 g 水——要蒸发掉多少水，第一粒盐才析出？答案藏在三个字里：溶解度。</p></div>
+<div class="card"><h2>亲手实验</h2><p>拖动滑杆蒸发海水（20 ℃，氯化钠溶解度 36.0 g/100 g 水）。看剩余水还能溶解多少盐、析出了多少。</p>
+<label>已蒸发水：<b id="ev">60.0</b> g</label>
+<input type="range" id="e" min="0" max="96.5" step="0.5" value="60">
+<div class="bar"><i id="sb" style="width:0%"></i></div>
+<div class="readout" id="readout"></div></div>
+<div class="card"><h2>概念收束</h2><p>溶解度：在一定温度下，<b>100 g 水</b>里最多能溶解多少克溶质。20 ℃ 氯化钠溶解度 36.0 g，曲线几乎是平的——所以氯化钠用<b>蒸发结晶</b>；溶解度随温度变化大的（如硫酸镁，80 ℃ 55.8 g → 20 ℃ 33.7 g）用<b>降温结晶</b>。</p>
+<p>临界点算法（上海题）：2.7 g 氯化钠恰好饱和需水 2.7 ÷ 36.0 × 100 = 7.5 g，蒸发量 &gt; 96.5 − 7.5 = <b>89.0 g</b> 时开始析出。恰好蒸发 89.0 g 时剩余水正好溶完 2.7 g，临界自洽。</p>
+<p>2024 年湖北中考制硫酸镁晶体：降温时硫酸镁溶解度少 22.1 g、氯化钠只少 2.4 g，所以硫酸镁大量析出、氯化钠留在母液；洗涤用<b>饱和硫酸镁溶液</b>——冲得走附着的母液，又溶解不了晶体。</p></div>
+<div class="card"><h2>三层自测</h2><div id="quiz"></div>
+<button id="check">判分</button><div class="fb" id="fb"></div></div>
+<footer><a href="../../">← 回 AP Lab 目录</a> · 原创互动讲解；真题出处见页内标注，数字与原题一致。</footer>
+</div><script>
+const e=document.getElementById('e');
+function upd(){const ev=+e.value;document.getElementById('ev').textContent=ev.toFixed(1);
+const water=96.5-ev,cap=0.36*water,prec=Math.max(0,2.7-cap);
+document.getElementById('sb').style.width=(prec/2.7*100)+'%';
+document.getElementById('readout').innerHTML='剩余水 '+water.toFixed(1)+' g，最多溶解氯化钠 36.0 × '+water.toFixed(1)+' ÷ 100 = '+cap.toFixed(2)+' g；'+(prec>0?'已析出 <b>'+prec.toFixed(2)+' g</b> 氯化钠。':'2.7 g 盐全部溶解，<b>尚未析出</b>（蒸发超过 89.0 g 才开始析出）。');}
+e.oninput=upd;upd();
+const QUIZ=[{"level": "L1 熟练", "q": "20 ℃ 氯化钠溶解度 36.0 g，意思是？", "opts": ["100 g 溶液最多溶 36.0 g", "100 g 水最多溶 36.0 g", "36.0 g 水最多溶 100 g"], "ans": 1, "why": "溶解度的分母是 100 g 水（溶剂），不是溶液。"}, {"level": "L2 衔接", "q": "从氯化钠溶液中得到氯化钠晶体，宜用？", "opts": ["降温结晶", "蒸发结晶", "过滤"], "ans": 1, "why": "氯化钠溶解度随温度变化小，降温析出很少，用蒸发结晶。"}, {"level": "L3 挑战", "q": "洗涤硫酸镁晶体为什么用饱和硫酸镁溶液？", "opts": ["它能溶解杂质氯化钠又不溶解硫酸镁晶体", "它价格便宜", "它能加快干燥"], "ans": 0, "why": "饱和溶液溶解不了同种溶质晶体，却能冲走表面附着的氯化钠母液。"}];
+const qz=document.getElementById('quiz');
+QUIZ.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+d.innerHTML='<p>'+q.level+' · '+q.q+'</p>'+q.opts.map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>').join('');
+qz.appendChild(d);});
+document.getElementById('check').onclick=()=>{let s=0,out=[];
+QUIZ.forEach((q,i)=>{const sel=document.querySelector('input[name=q'+i+']:checked');
+const v=sel?+sel.value:-1;const right=v===q.ans;if(right)s++;
+out.push('<p><span class="'+(right?'ok':'no')+'">'+(right?'✓ 答对':'✗ 答错')+'</span> '+q.level+'：'+q.why+'</p>');});
+document.getElementById('fb').innerHTML='<p><b>得分 '+s+' / '+QUIZ.length+'</b></p>'+out.join('');};
+</script></body></html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金属活动性与防锈 · 中考化学桥接</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f3ec;color:#1e2833;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 70px}
+.brand{color:#0B5A54;font-weight:700;letter-spacing:.14em;font-size:13px}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(24px,4.4vw,34px);margin:4px 0 6px}
+.sub{color:#5c6a77;margin:0 0 22px}
+.card{background:#fffdf8;border:1px solid #ddd3bf;border-radius:14px;padding:20px 22px;margin:16px 0;box-shadow:0 4px 14px rgba(46,38,20,.06)}
+h2{font-family:"Noto Serif SC",serif;font-size:20px;margin:0 0 10px}
+input[type=range]{width:100%;accent-color:#0e6e5c;height:28px}
+.readout{font-size:17px;font-weight:700;background:#eef5f1;border-radius:10px;padding:12px 14px;margin-top:10px}
+.bar{height:22px;background:#e8e0cd;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:#0e6e5c;transition:width .15s}
+.q{margin:14px 0}.q p{margin:0 0 6px;font-weight:700}
+.q label{display:block;padding:6px 10px;border:1px solid #ddd3bf;border-radius:8px;margin:5px 0;cursor:pointer;background:#fff}
+button{background:#0B5A54;color:#fff;border:0;border-radius:9px;padding:10px 22px;font-size:15px;cursor:pointer}
+.fb{margin-top:10px;font-size:14.5px}.ok{color:#0e6e5c;font-weight:700}.no{color:#b3402a;font-weight:700}
+a{color:#0B5A54}footer{color:#5c6a77;font-size:13px;margin-top:36px}
+@media(prefers-color-scheme:dark){body{background:#13171c;color:#ece7db}.card{background:#1b2129;border-color:#313c48}.sub,footer{color:#9fabb8}.readout{background:#16241f}.q label{background:#13171c;border-color:#313c48}.bar{background:#313c48}}</style></head>
+<body><div class="wrap">
+<div class="brand">天边一只雁 · 中考化学桥接</div>
+<h1>金属活动性与防锈</h1><p class="sub">铝为什么越活泼越耐腐蚀？——活动性顺序、氧化膜与差量法</p>
+<div class="card"><h2>先看现象</h2><p>铝在金属活动性顺序里排在铁前面，比铁活泼得多。可铝锅用很多年也不生锈，铁锅放几天就锈迹斑斑。活泼的反而耐腐蚀，问题出在哪？</p>
+<p>关键不在金属本身，而在它表面生成的产物：铝与氧气反应（4Al + 3O<sub>2</sub> = 2Al<sub>2</sub>O<sub>3</sub>）生成的氧化铝膜<b>致密</b>，把氧气和水挡在外面；铁锈却<b>疏松多孔</b>，挡不住，腐蚀一路向里烂。2024 年河南中考考的正是这一问。</p></div>
+<div class="card"><h2>亲手实验</h2><p>2024 年浙江中考科学：1.00 g 碳钢样品与足量稀硫酸反应（只有铁放出氢气，碳不反应），收集到氢气若干克。拖动滑杆改变氢气质量，看铁与碳的含量怎样被反推出来。</p>
+<label>收集到的氢气质量：<b id="hv">0.035</b> g</label>
+<input type="range" id="h" min="0.010" max="0.0357" step="0.0005" value="0.035">
+<div class="bar"><i id="feb" style="width:98%"></i></div>
+<div class="readout" id="readout"></div></div>
+<div class="card"><h2>概念收束</h2><p><b>四步链</b>：认情景（只有铁放氢气）→ 选模型（由氢气反推铁、差量法求碳）→ 套公式（56∶2 的质量比）→ 做检查（纯铁 1 g 应出氢气约 0.0357 g，量级对不对）。</p>
+<p>防锈的本质是<b>隔绝</b>：致密氧化膜、涂油、刷漆、镀层，做的都是同一件事——不让铁同时接触氧气和水。2023 年福建中考的钢铁膜化题更进一步：膜层外观合格还不够，要用滴铜实验（Fe + CuSO<sub>4</sub> = FeSO<sub>4</sub> + Cu，红色物质出现越晚膜越致密，60 秒后出现才达标）筛出最优条件：温度 60–70 ℃、pH 2.5–3.0。</p></div>
+<div class="card"><h2>三层自测</h2><div id="quiz"></div>
+<button id="check">判分</button><div class="fb" id="fb"></div></div>
+<footer><a href="../../">← 回 AP Lab 目录</a> · 原创互动讲解；真题出处见页内标注，数字与原题一致。</footer>
+</div><script>
+const h=document.getElementById('h');
+function upd(){const m=+h.value;document.getElementById('hv').textContent=m.toFixed(3);
+const fe=Math.min(1,28*m),c=1-fe,cp=c*100;
+const kind=cp>0.6?'高碳钢（碳含量 > 0.6%）':(cp>=0.25?'中碳钢（0.25%–0.6%）':'低碳钢（< 0.25%）');
+document.getElementById('feb').style.width=(fe*100)+'%';
+document.getElementById('readout').innerHTML='Fe + H<sub>2</sub>SO<sub>4</sub> = FeSO<sub>4</sub> + H<sub>2</sub>↑：56 份铁出 2 份氢气 → 铁 = 28 × '+m.toFixed(3)+' = '+fe.toFixed(2)+' g；碳 = 1.00 − '+fe.toFixed(2)+' = '+c.toFixed(2)+' g，碳的质量分数 '+cp.toFixed(1)+'% → <b>'+kind+'</b>';}
+h.oninput=upd;upd();
+const QUIZ=[{"level": "L1 熟练", "q": "铝制品耐腐蚀的原因是？", "opts": ["铝不活泼", "表面生成致密的氧化铝膜，隔绝氧气和水", "铝不会与氧气反应"], "ans": 1, "why": "铝很活泼，正因为活泼才迅速生成致密氧化膜护住内部；铁锈疏松多孔，护不住铁。"}, {"level": "L2 衔接", "q": "1.00 g 碳钢与足量稀硫酸反应得氢气 0.035 g，碳的质量分数是？", "opts": ["0.2%", "2%", "20%"], "ans": 1, "why": "铁 = 28×0.035 = 0.98 g，碳 = 0.02 g，占 2%，属高碳钢。"}, {"level": "L3 挑战", "q": "膜化钢滴入硫酸铜溶液，红色物质出现得越晚说明？", "opts": ["膜越疏松", "膜越致密，铁越难接触到硫酸铜", "硫酸铜浓度太低"], "ans": 1, "why": "红色物质是置换出的铜；出现越晚，膜的隔绝越好。福建题以 60 秒为达标线。"}];
+const qz=document.getElementById('quiz');
+QUIZ.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+d.innerHTML='<p>'+q.level+' · '+q.q+'</p>'+q.opts.map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>').join('');
+qz.appendChild(d);});
+document.getElementById('check').onclick=()=>{let s=0,out=[];
+QUIZ.forEach((q,i)=>{const sel=document.querySelector('input[name=q'+i+']:checked');
+const v=sel?+sel.value:-1;const right=v===q.ans;if(right)s++;
+out.push('<p><span class="'+(right?'ok':'no')+'">'+(right?'✓ 答对':'✗ 答错')+'</span> '+q.level+'：'+q.why+'</p>');});
+document.getElementById('fb').innerHTML='<p><b>得分 '+s+' / '+QUIZ.length+'</b></p>'+out.join('');};
+</script></body></html>

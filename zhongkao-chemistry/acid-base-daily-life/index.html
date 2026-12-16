@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>酸碱与生活 · 中考化学桥接</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f3ec;color:#1e2833;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 70px}
+.brand{color:#0B5A54;font-weight:700;letter-spacing:.14em;font-size:13px}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(24px,4.4vw,34px);margin:4px 0 6px}
+.sub{color:#5c6a77;margin:0 0 22px}
+.card{background:#fffdf8;border:1px solid #ddd3bf;border-radius:14px;padding:20px 22px;margin:16px 0;box-shadow:0 4px 14px rgba(46,38,20,.06)}
+h2{font-family:"Noto Serif SC",serif;font-size:20px;margin:0 0 10px}
+input[type=range]{width:100%;accent-color:#0e6e5c;height:28px}
+.readout{font-size:17px;font-weight:700;background:#eef5f1;border-radius:10px;padding:12px 14px;margin-top:10px}
+.bar{height:22px;background:#e8e0cd;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:#0e6e5c;transition:width .15s}
+.q{margin:14px 0}.q p{margin:0 0 6px;font-weight:700}
+.q label{display:block;padding:6px 10px;border:1px solid #ddd3bf;border-radius:8px;margin:5px 0;cursor:pointer;background:#fff}
+button{background:#0B5A54;color:#fff;border:0;border-radius:9px;padding:10px 22px;font-size:15px;cursor:pointer}
+.fb{margin-top:10px;font-size:14.5px}.ok{color:#0e6e5c;font-weight:700}.no{color:#b3402a;font-weight:700}
+a{color:#0B5A54}footer{color:#5c6a77;font-size:13px;margin-top:36px}
+@media(prefers-color-scheme:dark){body{background:#13171c;color:#ece7db}.card{background:#1b2129;border-color:#313c48}.sub,footer{color:#9fabb8}.readout{background:#16241f}.q label{background:#13171c;border-color:#313c48}.bar{background:#313c48}}</style></head>
+<body><div class="wrap">
+<div class="brand">天边一只雁 · 中考化学桥接</div>
+<h1>酸碱与生活</h1><p class="sub">肥皂水显碱性，酚酞为什么不变红？——pH、指示剂与中和</p>
+<div class="card"><h2>先看现象</h2><p>被蚂蚁咬了涂肥皂水能缓解——蚂蚁释放酸性液体，肥皂水显碱性，正好中和（2024 年青岛中考）。可 2022 年南京中考里，一杯 pH 7.8 的肥皂水滴入酚酞，居然不变红。显碱性却不变红，矛盾吗？</p></div>
+<div class="card"><h2>亲手实验</h2><p>南京题的探究：肥皂质量相同，改变水量。拖动滑杆改变水量，看 pH 与酚酞颜色怎样变（锚点为真题数据：800 mL 时 pH 7.9 仍无色，600 mL 时 pH 8.5 已浅红）。</p>
+<label>水量：<b id="vv">800</b> mL</label>
+<input type="range" id="v" min="200" max="1000" step="10" value="800">
+<div id="cup" style="height:64px;border-radius:10px;border:1px solid #ddd3bf;margin-top:8px;background:#fdfdf8"></div>
+<div class="readout" id="readout"></div></div>
+<div class="card"><h2>概念收束</h2><p>pH &lt; 7 显酸性，= 7 中性，&gt; 7 显碱性；pH 越小酸性越强，方向别记反。柠檬汁 pH 2–3、白醋 3–4 显酸性，牛奶 6–7 不显碱性，肥皂水 9–10 显碱性。</p>
+<p>指示剂变色有<b>门槛</b>：酚酞要碱性足够强（pH 约 8.2 以上）才变红。所以「显碱性」和「酚酞变红」不是一回事——南京题的猜想三（碱性太弱）正是用浓度梯度把猜想变成证据。</p>
+<p>氢氧化钠变质（2020 年成都中考）：2NaOH + CO<sub>2</sub> = Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O。是否变质看有没有碳酸钠；是否<b>全部</b>变质，要先加足量氯化钙除去碳酸根，再取上清液滴酚酞——变红说明还有氢氧化钠，是部分变质。看沉淀多少判断不了。</p></div>
+<div class="card"><h2>三层自测</h2><div id="quiz"></div>
+<button id="check">判分</button><div class="fb" id="fb"></div></div>
+<footer><a href="../../">← 回 AP Lab 目录</a> · 原创互动讲解；真题出处见页内标注，数字与原题一致。</footer>
+</div><script>
+const v=document.getElementById('v');
+function upd(){const V=+v.value;document.getElementById('vv').textContent=V;
+const ph=8.5-4.8*Math.log10(V/600);
+const red=ph>=8.2;
+document.getElementById('cup').style.background=red?'#f6c9d8':'#fdfdf8';
+document.getElementById('readout').innerHTML='模拟读数 pH ≈ '+ph.toFixed(1)+'（> 7，显碱性）；酚酞'+(red?'<b>变浅红</b>——碱性足够强了':'<b>仍无色</b>——碱性太弱，还没到酚酞的变色门槛')+'。浓度越大，pH 越高，碱性越强。';}
+v.oninput=upd;upd();
+const QUIZ=[{"level": "L1 熟练", "q": "蚂蚁叮咬释放酸性液体，应涂什么缓解？", "opts": ["柠檬汁（pH 2–3）", "白醋（pH 3–4）", "肥皂水（pH 9–10）"], "ans": 2, "why": "需要碱性物质中和酸性液体，肥皂水 pH 9–10 显碱性。"}, {"level": "L2 衔接", "q": "pH 7.8 的肥皂水滴酚酞不变红，最合理的解释是？", "opts": ["它不显碱性", "碱性太弱，未到酚酞变色门槛", "酚酞只能检验酸"], "ans": 1, "why": "pH>7 已显碱性；酚酞约 pH 8.2 以上才变红，7.8 还不够强。"}, {"level": "L3 挑战", "q": "检验氢氧化钠是否全部变质，正确顺序是？", "opts": ["直接滴酚酞", "加足量氯化钙除碳酸根，过滤后取上清液滴酚酞", "看加盐酸时沉淀多少"], "ans": 1, "why": "碳酸钠也显碱性，会干扰酚酞；必须先除碳酸根，再看还剩不剩氢氧化钠。"}];
+const qz=document.getElementById('quiz');
+QUIZ.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+d.innerHTML='<p>'+q.level+' · '+q.q+'</p>'+q.opts.map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>').join('');
+qz.appendChild(d);});
+document.getElementById('check').onclick=()=>{let s=0,out=[];
+QUIZ.forEach((q,i)=>{const sel=document.querySelector('input[name=q'+i+']:checked');
+const v=sel?+sel.value:-1;const right=v===q.ans;if(right)s++;
+out.push('<p><span class="'+(right?'ok':'no')+'">'+(right?'✓ 答对':'✗ 答错')+'</span> '+q.level+'：'+q.why+'</p>');});
+document.getElementById('fb').innerHTML='<p><b>得分 '+s+' / '+QUIZ.length+'</b></p>'+out.join('');};
+</script></body></html>
