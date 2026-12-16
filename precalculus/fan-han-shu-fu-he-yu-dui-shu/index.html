@@ -812,6 +812,7 @@ window.setNumTex=function(el,s){
       gen: function (rng) {
         var b = pick(rng, [2, 3, 5]);
         var k = pick(rng, [2, 3, 4]);
+        if (k === b) k = 4; // avoid distractor identical to correct log form
         var y = Math.pow(b, k);
         return {
           stemHTML: '等式 ' + tex(b + '^' + k + '=' + y) + ' 用对数写，正确的是？',
@@ -834,7 +835,7 @@ window.setNumTex=function(el,s){
     {
       id: 'mirror-point', level: 'L1', tag: '反函数图像（坐标互换）',
       gen: function (rng) {
-        var p = pick(rng, [[2, 5], [3, 7], [-1, 4], [0, 6], [4, -3], [-2, -5]]);
+        var p = pick(rng, [[2, 5], [3, 7], [-1, 4], [1, 6], [4, -3], [-2, -5]]);
         return {
           stemHTML: '函数 f 的图像过点 (' + p[0] + ', ' + p[1] + ')。反函数 ' +
             tex('f^{-1}') + ' 的图像必过哪个点？',
@@ -906,7 +907,7 @@ window.setNumTex=function(el,s){
         var cTex = c >= 0 ? '+' + c : String(c);
         var right = outer ? '(x' + cTex + ')^2' : 'x^2' + cTex;
         var wrong1 = outer ? 'x^2' + cTex : '(x' + cTex + ')^2';
-        var wrong2 = outer ? 'x^2+' + (c * c) : 'x^2+' + (2 * c) + 'x';
+        var wrong2 = outer ? (c === 1 ? 'x^2+x+1' : 'x^2+' + (c * c)) : 'x^2+' + (2 * c) + 'x';
         var wrong3 = outer ? 'x^2+' + (2 * c) + 'x' : '(x^2)' + cTex + 'x';
         return {
           stemHTML: '设 ' + tex('f(x)=x^2') + '，' + tex('g(x)=x' + cTex) + '。' +
@@ -1253,6 +1254,7 @@ var CURATED = [
       gen: function (rng) {
         var b = pick(rng, [2, 3, 5]);
         var k = pick(rng, [2, 3, 4]);
+        if (k === b) k = 4; // avoid distractor identical to correct log form
         var y = Math.pow(b, k);
         return {
           stemHTML: '等式 ' + tex(b + '^' + k + '=' + y) + ' 用对数写，正确的是？',
@@ -1275,7 +1277,7 @@ var CURATED = [
     {
       id: 'mirror-point', level: 'L1', tag: '反函数图像（坐标互换）',
       gen: function (rng) {
-        var p = pick(rng, [[2, 5], [3, 7], [-1, 4], [0, 6], [4, -3], [-2, -5]]);
+        var p = pick(rng, [[2, 5], [3, 7], [-1, 4], [1, 6], [4, -3], [-2, -5]]);
         return {
           stemHTML: '函数 f 的图像过点 (' + p[0] + ', ' + p[1] + ')。反函数 ' +
             tex('f^{-1}') + ' 的图像必过哪个点？',
@@ -1347,7 +1349,7 @@ var CURATED = [
         var cTex = c >= 0 ? '+' + c : String(c);
         var right = outer ? '(x' + cTex + ')^2' : 'x^2' + cTex;
         var wrong1 = outer ? 'x^2' + cTex : '(x' + cTex + ')^2';
-        var wrong2 = outer ? 'x^2+' + (c * c) : 'x^2+' + (2 * c) + 'x';
+        var wrong2 = outer ? (c === 1 ? 'x^2+x+1' : 'x^2+' + (c * c)) : 'x^2+' + (2 * c) + 'x';
         var wrong3 = outer ? 'x^2+' + (2 * c) + 'x' : '(x^2)' + cTex + 'x';
         return {
           stemHTML: '设 ' + tex('f(x)=x^2') + '，' + tex('g(x)=x' + cTex) + '。' +
