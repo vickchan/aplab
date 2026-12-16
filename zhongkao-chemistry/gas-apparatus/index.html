@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>气体制取装置 · 中考化学桥接</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f3ec;color:#1e2833;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 70px}
+.brand{color:#0B5A54;font-weight:700;letter-spacing:.14em;font-size:13px}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(24px,4.4vw,34px);margin:4px 0 6px}
+.sub{color:#5c6a77;margin:0 0 22px}
+.card{background:#fffdf8;border:1px solid #ddd3bf;border-radius:14px;padding:20px 22px;margin:16px 0;box-shadow:0 4px 14px rgba(46,38,20,.06)}
+h2{font-family:"Noto Serif SC",serif;font-size:20px;margin:0 0 10px}
+input[type=range]{width:100%;accent-color:#0e6e5c;height:28px}
+.readout{font-size:17px;font-weight:700;background:#eef5f1;border-radius:10px;padding:12px 14px;margin-top:10px}
+.bar{height:22px;background:#e8e0cd;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:#0e6e5c;transition:width .15s}
+.q{margin:14px 0}.q p{margin:0 0 6px;font-weight:700}
+.q label{display:block;padding:6px 10px;border:1px solid #ddd3bf;border-radius:8px;margin:5px 0;cursor:pointer;background:#fff}
+button{background:#0B5A54;color:#fff;border:0;border-radius:9px;padding:10px 22px;font-size:15px;cursor:pointer}
+.fb{margin-top:10px;font-size:14.5px}.ok{color:#0e6e5c;font-weight:700}.no{color:#b3402a;font-weight:700}
+a{color:#0B5A54}footer{color:#5c6a77;font-size:13px;margin-top:36px}
+@media(prefers-color-scheme:dark){body{background:#13171c;color:#ece7db}.card{background:#1b2129;border-color:#313c48}.sub,footer{color:#9fabb8}.readout{background:#16241f}.q label{background:#13171c;border-color:#313c48}.bar{background:#313c48}}</style></head>
+<body><div class="wrap">
+<div class="brand">天边一只雁 · 中考化学桥接</div>
+<h1>气体制取装置</h1><p class="sub">旋塞一关，液面为什么反而上升？——固液不加热装置与气压控制</p>
+<div class="card"><h2>先看现象</h2><p>大理石和稀盐酸制二氧化碳，装置带长颈漏斗和旋塞。2024 年上海中考问：关闭旋塞后，漏斗内液面会怎样？直觉说液体不再流入、液面该下降——答案恰恰相反：<b>上升</b>。</p></div>
+<div class="card"><h2>亲手实验</h2><p>拖动滑杆改变旋塞开度（教学模拟）。反应在试管中持续产生二氧化碳，看试管内气压与漏斗液面怎样变。</p>
+<label>旋塞开度：<b id="ov">100</b>%</label>
+<input type="range" id="o" min="0" max="100" step="5" value="100">
+<div id="lvl" style="height:18px;background:#7fb3d5;border-radius:6px;margin-top:8px;width:20%"></div>
+<div class="readout" id="readout"></div></div>
+<div class="card"><h2>概念收束</h2><p>装置的每一部分都在回答一个问题。反应物是固体 + 液体、不需要加热 → 固液不加热装置（制氧气用过氧化氢 + 二氧化锰，同一装置，2018 年成都中考考迁移）。检验二氧化碳用澄清石灰水，变浑浊生成碳酸钙沉淀。</p>
+<p>旋塞控制的是<b>液体</b>，不是气体：打开，盐酸流入、反应继续、气体从短导管出；关闭，气体积聚、气压增大、液体被压回漏斗、液面上升，固液分离反应自停。</p>
+<p>制纯净干燥的二氧化碳（2021 年河南中考）：先除氯化氢、再干燥，顺序不能反；干燥的紫色石蕊试纸不变红、湿润的变红，证明二氧化碳与水反应生成碳酸。量算：440 L 二氧化碳（864.16 g）需碳酸钙 1964 g，石灰石含碳酸钙 80%，需石灰石 2455 g。</p></div>
+<div class="card"><h2>三层自测</h2><div id="quiz"></div>
+<button id="check">判分</button><div class="fb" id="fb"></div></div>
+<footer><a href="../../">← 回 AP Lab 目录</a> · 原创互动讲解；真题出处见页内标注，数字与原题一致。</footer>
+</div><script>
+const o=document.getElementById('o');
+function upd(){const op=+o.value;document.getElementById('ov').textContent=op;
+const press=101+(100-op)*0.12,level=2+(100-op)/100*8;
+document.getElementById('lvl').style.width=(level*9)+'%';
+const msg=op===0?'旋塞关闭：二氧化碳在试管内积聚，气压增大，把液体压回漏斗——<b>漏斗液面上升</b>（上海题答案 D），反应因固液分离而停止，这就是气压控停。':(op===100?'旋塞全开：盐酸顺利流入，二氧化碳从短导管逸出，液面正常，反应持续。':'旋塞半开：进液变慢，试管内气压略升，漏斗液面被抬高一部分。');
+document.getElementById('readout').innerHTML='模拟读数：试管内气压约 '+press.toFixed(0)+' kPa，漏斗液面高出试管液面约 '+level.toFixed(1)+' cm。'+msg;}
+o.oninput=upd;upd();
+const QUIZ=[{"level": "L1 熟练", "q": "大理石与稀盐酸制二氧化碳，选哪种发生装置？", "opts": ["固固加热型", "固液不加热型", "排水集气型"], "ans": 1, "why": "固体 + 液体、常温反应，用固液不加热装置。"}, {"level": "L2 衔接", "q": "关闭旋塞后，漏斗内液面？", "opts": ["下降", "上升", "不变"], "ans": 1, "why": "二氧化碳积聚使气压增大，把液体压回漏斗，液面上升。"}, {"level": "L3 挑战", "q": "制纯净、干燥的二氧化碳，净化顺序是？", "opts": ["先干燥、再除氯化氢", "先除氯化氢、再干燥", "同时进行"], "ans": 1, "why": "除氯化氢的洗气液带水汽，先干燥会被重新弄湿，所以先除杂后干燥。"}];
+const qz=document.getElementById('quiz');
+QUIZ.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+d.innerHTML='<p>'+q.level+' · '+q.q+'</p>'+q.opts.map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>').join('');
+qz.appendChild(d);});
+document.getElementById('check').onclick=()=>{let s=0,out=[];
+QUIZ.forEach((q,i)=>{const sel=document.querySelector('input[name=q'+i+']:checked');
+const v=sel?+sel.value:-1;const right=v===q.ans;if(right)s++;
+out.push('<p><span class="'+(right?'ok':'no')+'">'+(right?'✓ 答对':'✗ 答错')+'</span> '+q.level+'：'+q.why+'</p>');});
+document.getElementById('fb').innerHTML='<p><b>得分 '+s+' / '+QUIZ.length+'</b></p>'+out.join('');};
+</script></body></html>
