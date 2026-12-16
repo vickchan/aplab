@@ -1,73 +1,75 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AP Lab · 互动演示</title>
+<title>AP Lab · 桥梁课互动课堂</title>
 <style>
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
-.wrap{max-width:880px;margin:0 auto;padding:32px 20px 64px}
-h1{font-size:32px;margin:0 0 8px}.sub{color:#94a3b8;margin:0 0 28px;line-height:1.7}
-.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:22px;margin:18px 0}
-.card h2{margin:0 0 8px;font-size:20px}.card p{color:#cbd5e1;line-height:1.7;margin:6px 0}
-canvas{display:block;margin:14px auto;background:#0b1220;border-radius:12px;max-width:100%}
-.read{font-variant-numeric:tabular-nums;text-align:center;color:#7dd3fc;font-size:17px}
-.tag{display:inline-block;background:#164e63;color:#a5f3fc;border-radius:999px;padding:2px 10px;font-size:13px;margin-right:6px}
-footer{color:#64748b;font-size:13px;margin-top:36px;line-height:1.7}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f3ec;color:#1e2833;line-height:1.65}
+.wrap{max-width:920px;margin:0 auto;padding:36px 20px 70px}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(26px,4.6vw,38px);margin:0 0 6px}
+.brand{color:#0B5A54;font-weight:700;letter-spacing:.14em;font-size:14px}
+.sub{color:#5c6a77;margin:8px 0 30px;max-width:44em}
+h2{font-family:"Noto Serif SC",serif;font-size:23px;margin:36px 0 4px}
+.unit{color:#5c6a77;font-size:14px;margin:18px 0 8px;font-weight:700;letter-spacing:.05em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+a.card{display:block;background:#fffdf8;border:1px solid #ddd3bf;border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(46,38,20,.06)}
+a.card:hover{border-color:#0e6e5c}
+.card .no{color:#0e6e5c;font-weight:800;font-size:13px;letter-spacing:.06em}
+.card .t{font-weight:800;font-size:17px;margin:2px 0 4px}
+.card .d{color:#5c6a77;font-size:14px}
+footer{color:#5c6a77;font-size:13px;margin-top:44px;line-height:1.8}
+@media (prefers-color-scheme:dark){
+ body{background:#13171c;color:#ece7db}.sub,.unit,.card .d,footer{color:#9fabb8}
+ a.card{background:#1b2129;border-color:#313c48}.brand{color:#5eead4}.card .no{color:#2aa78d}
+}
 </style></head><body><div class="wrap">
-<h1>AP Lab · 互动演示</h1>
-<p class="sub">从初中数学到 AP 微积分与物理的桥梁课演示。每节课：一个可拖动的交互实验 + 三层练习（熟练 / 衔接 / 挑战）+ 讲解视频。下面两个实验可以直接上手拖。</p>
+<div class="brand">天边一只雁</div>
+<h1>AP Lab · 桥梁课互动课堂</h1>
+<p class="sub">从初中数学到 AP 微积分与物理的两门桥梁课。每节：先猜一个现象、亲手拖动实验验证、概念收束，再用三层练习（熟练 / 衔接 / 挑战）+ 限时小测 + 错题回炉练到熟练。全部原创互动讲解。</p>
 
-<div class="card"><span class="tag">AP Precalculus</span><span class="tag">桥梁课样片</span>
-<h2>单位圆与周期现象</h2>
-<p>拖动圆上的点：横坐标是 cos θ，纵坐标是 sin θ。转一整圈，两个坐标各自完成一个周期——这就是正弦、余弦函数的来历。</p>
-<canvas id="uc" width="420" height="420"></canvas>
-<div class="read" id="ucr"></div></div>
+<h2>AP Precalculus（13 节）</h2>
+<p class="sub" style="margin-top:2px">函数理论全景：多项式与有理函数、指数与对数、三角与极坐标、参数与向量。连接初中函数与 AP 微积分。</p>
 
-<div class="card"><span class="tag">AP 物理代数先修</span><span class="tag">桥梁课样片</span>
-<h2>图像的斜率与面积</h2>
-<p>拖动折线节点：斜率是变化率（速度），曲线下面积是累积量（位移）。物理里读图，先看这两件事。</p>
-<canvas id="sa" width="640" height="300"></canvas>
-<div class="read" id="sar"></div></div>
-
-<div class="card"><h2>课程结构</h2>
-<p>AP Precalculus（约 13 节，按官方 4 单元）与 AP 物理代数先修（约 8 节，按物理卡点组织），每节含交互实验、三层练习与错题回炉，配中英双语字幕讲解视频。完整课程与机构合作请联系作者。</p></div>
-
-<footer>AP Lab 演示页 · 内容为原创教学材料 · AP 为 College Board 商标，本站与 College Board 无隶属关系。</footer>
+<div class="unit">Unit 1 · 多项式与有理函数</div>
+<div class="grid">
+<a class="card" href="precalculus/bian-hua-lu-yu-han-shu-yu-yan/"><div class="no">1.1</div><div class="t">变化率与函数语言</div><div class="d">拖动割线两端点，看平均变化率逼近瞬时变化率——导数的种子。</div></a>
+<a class="card" href="precalculus/duo-xiang-shi-ling-dian-yu-duan-xing-wei/"><div class="no">1.2</div><div class="t">多项式：零点与端行为</div><div class="d">调零点与重数，看图像穿过、相切还是拐过 x 轴。</div></a>
+<a class="card" href="precalculus/you-li-han-shu-jian-jin-xian-yu-dong/"><div class="no">1.3</div><div class="t">有理函数：渐近线与洞</div><div class="d">拖分子分母零点，渐近线与洞实时生成与消失。</div></a>
+<a class="card" href="precalculus/han-shu-bian-huan-yu-jian-mo/"><div class="no">1.4</div><div class="t">函数变换与建模</div><div class="d">a、b、h、k 四滑杆，一套语言管所有平移伸缩翻折。</div></a>
 </div>
-<script>
-// unit circle
-const uc=document.getElementById('uc'),ux=uc.getContext('2d'),ucr=document.getElementById('ucr');
-let th=Math.PI/4,drag=false;
-function drawUC(){const c=210,R=160,x=c+R*Math.cos(th),y=c-R*Math.sin(th);
-ux.clearRect(0,0,420,420);ux.strokeStyle='#475569';ux.lineWidth=1;
-ux.beginPath();ux.moveTo(20,c);ux.lineTo(400,c);ux.moveTo(c,20);ux.lineTo(c,400);ux.stroke();
-ux.strokeStyle='#7dd3fc';ux.lineWidth=2;ux.beginPath();ux.arc(c,c,R,0,7);ux.stroke();
-ux.strokeStyle='#fb923c';ux.beginPath();ux.moveTo(c,c);ux.lineTo(x,c);ux.stroke();
-ux.strokeStyle='#22d3ee';ux.beginPath();ux.moveTo(x,c);ux.lineTo(x,y);ux.stroke();
-ux.strokeStyle='#e2e8f0';ux.beginPath();ux.moveTo(c,c);ux.lineTo(x,y);ux.stroke();
-ux.fillStyle='#facc15';ux.beginPath();ux.arc(x,y,9,0,7);ux.fill();
-ux.font='15px sans-serif';ux.fillStyle='#fb923c';ux.fillText('cos θ',(c+x)/2-18,c+20);
-ux.fillStyle='#22d3ee';ux.fillText('sin θ',x+10,(c+y)/2);
-const deg=((th*180/Math.PI)%360+360)%360;
-ucr.textContent='θ = '+deg.toFixed(0)+'°　cos θ = '+Math.cos(th).toFixed(3)+'　sin θ = '+Math.sin(th).toFixed(3);}
-function setTh(e){const r=uc.getBoundingClientRect(),px=(e.clientX-r.left)*420/r.width,py=(e.clientY-r.top)*420/r.height;
-th=Math.atan2(210-py,px-210);drawUC();}
-uc.addEventListener('pointerdown',e=>{drag=true;uc.setPointerCapture(e.pointerId);setTh(e)});
-uc.addEventListener('pointermove',e=>{if(drag)setTh(e)});
-uc.addEventListener('pointerup',()=>drag=false);drawUC();
-// slope & area
-const sa=document.getElementById('sa'),sx=sa.getContext('2d'),sar=document.getElementById('sar');
-let pts=[20,90,60,130,40].map((v,i)=>({x:60+i*130,y:260-v})),di=-1;
-function drawSA(){sx.clearRect(0,0,640,300);sx.strokeStyle='#475569';
-sx.beginPath();sx.moveTo(40,260);sx.lineTo(620,260);sx.moveTo(40,20);sx.lineTo(40,260);sx.stroke();
-sx.beginPath();sx.moveTo(pts[0].x,260);pts.forEach(p=>sx.lineTo(p.x,p.y));sx.lineTo(pts[4].x,260);sx.closePath();
-sx.fillStyle='rgba(56,189,248,.25)';sx.fill();
-sx.strokeStyle='#38bdf8';sx.lineWidth=2.5;sx.beginPath();pts.forEach((p,i)=>i?sx.lineTo(p.x,p.y):sx.moveTo(p.x,p.y));sx.stroke();
-pts.forEach(p=>{sx.fillStyle='#facc15';sx.beginPath();sx.arc(p.x,p.y,8,0,7);sx.fill()});
-let area=0;for(let i=0;i<4;i++){const h1=260-pts[i].y,h2=260-pts[i+1].y;area+=(h1+h2)/2*(pts[i+1].x-pts[i].x)/50;}
-const slope=(pts[1].y-pts[0].y)/(pts[1].x-pts[0].x)*-1;
-sar.textContent='第一段斜率 ≈ '+slope.toFixed(2)+'　曲线下面积 ≈ '+area.toFixed(1);}
-function pos(e){const r=sa.getBoundingClientRect();return{x:(e.clientX-r.left)*640/r.width,y:(e.clientY-r.top)*300/r.height};}
-sa.addEventListener('pointerdown',e=>{const p=pos(e);di=pts.findIndex(q=>Math.hypot(q.x-p.x,q.y-p.y)<22);if(di>=0)sa.setPointerCapture(e.pointerId);});
-sa.addEventListener('pointermove',e=>{if(di<0)return;const p=pos(e);pts[di].y=Math.max(30,Math.min(255,p.y));drawSA();});
-sa.addEventListener('pointerup',()=>di=-1);drawSA();
-</script></body></html>
+
+<div class="unit">Unit 2 · 指数与对数函数</div>
+<div class="grid">
+<a class="card" href="precalculus/shu-lie-yu-zhi-shu-zeng-zhang/"><div class="no">2.1</div><div class="t">数列与指数增长</div><div class="d">线性与指数同一起点赛跑，谁先反超、倍增要多久。</div></a>
+<a class="card" href="precalculus/fan-han-shu-fu-he-yu-dui-shu/"><div class="no">2.2</div><div class="t">反函数、复合与对数</div><div class="d">拖动点看原函数与反函数关于 y=x 镜像联动。</div></a>
+<a class="card" href="precalculus/dui-shu-fang-cheng-yu-ban-dui-shu-tu/"><div class="no">2.3</div><div class="t">对数方程与半对数图</div><div class="d">切换坐标，指数数据在半对数图上变直线。</div></a>
+</div>
+
+<div class="unit">Unit 3 · 三角与极坐标函数</div>
+<div class="grid">
+<a class="card" href="precalculus/dan-wei-yuan-yu-zhou-qi-xian-xiang/"><div class="no">3.1</div><div class="t">周期现象与单位圆</div><div class="d">转动单位圆上的点，同步描出 sin 与 cos 曲线。</div></a>
+<a class="card" href="precalculus/zheng-xian-mo-xing/"><div class="no">3.2</div><div class="t">正弦模型</div><div class="d">振幅、周期、相位、中线四参数拟合潮汐数据。</div></a>
+<a class="card" href="precalculus/san-jiao-heng-deng-yu-fang-cheng/"><div class="no">3.3</div><div class="t">三角恒等与方程</div><div class="d">单位圆上拖两个角，几何验证和角公式。</div></a>
+<a class="card" href="precalculus/ji-zuo-biao-yu-ji-qu-xian/"><div class="no">3.4</div><div class="t">极坐标与极曲线</div><div class="d">调参数看玫瑰线瓣数变化，心形线一键切换。</div></a>
+</div>
+
+<div class="unit">Unit 4 · 参数、向量与矩阵（衔接）</div>
+<div class="grid">
+<a class="card" href="precalculus/can-shu-fang-cheng-gui-ji/"><div class="no">4.1</div><div class="t">参数方程</div><div class="d">拖时间看动点轨迹，x(t) 与 y(t) 分量同步。</div></a>
+<a class="card" href="precalculus/xiang-liang-chu-bu/"><div class="no">4.2</div><div class="t">向量初步</div><div class="d">拖两个向量，平行四边形法则与点积实时显示。</div></a>
+</div>
+
+<h2>AP 物理代数先修（8 节）</h2>
+<p class="sub" style="margin-top:2px">按物理卡点组织的代数工具速成：物理场景 → 缺哪件工具 → 练熟 → 回到物理题。学完直接进 AP 物理 C 对应节。</p>
+<div class="grid">
+<a class="card" href="physics-algebra/bi-li-dan-wei-yu-liang-gang/"><div class="no">第 1 节</div><div class="t">比例、单位与量纲</div><div class="d">距离翻倍引力变四分之一；量纲拼图判公式对错。</div></a>
+<a class="card" href="physics-algebra/fang-cheng-bian-xing-yu-lian-li/"><div class="no">第 2 节</div><div class="t">方程变形与联立</div><div class="d">一步步点选变形，把目标变量解出来。</div></a>
+<a class="card" href="physics-algebra/tu-xiang-xie-lu-yu-mian-ji/"><div class="no">第 3 节</div><div class="t">函数图像：斜率与面积</div><div class="d">拖动 v-t 图形状，面积实时累积成位移。</div></a>
+<a class="card" href="physics-algebra/er-ci-fang-cheng-yu-pao-ti/"><div class="no">第 4 节</div><div class="t">二次方程与抛体</div><div class="d">拖初速与角度，落点与最高点实时标注。</div></a>
+<a class="card" href="physics-algebra/san-jiao-yu-xiang-liang-fen-jie/"><div class="no">第 5 节</div><div class="t">三角与向量分解</div><div class="d">拖斜面倾角，重力分量实时分解。</div></a>
+<a class="card" href="physics-algebra/zhi-shu-yu-dui-shu-shuai-jian/"><div class="no">第 6 节</div><div class="t">指数与对数：衰减</div><div class="d">拖时间常数，半衰期与 1/e 点标在曲线上。</div></a>
+<a class="card" href="physics-algebra/shu-liang-ji-yu-gu-suan/"><div class="no">第 7 节</div><div class="t">数量级与估算</div><div class="d">对数阶梯定位尺度，费米估算先猜后揭晓。</div></a>
+<a class="card" href="physics-algebra/hu-du-yu-yuan-zhou/"><div class="no">第 8 节</div><div class="t">弧度与圆周</div><div class="d">转动圆盘，弧长与角度同步，v=ωr 一眼看清。</div></a>
+</div>
+
+<footer>天边一只雁 · 原创互动讲解，题目均为原创（非 College Board 真题）。「AP」为描述性使用，与 College Board 无隶属或背书关系。</footer>
+</div></body></html>
